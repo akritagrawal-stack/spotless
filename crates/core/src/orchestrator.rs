@@ -88,7 +88,7 @@ pub enum ResolveError {
     /// Distinct from `AllClientsFailed` because the user can fix this one: some networks and
     /// regions get `LOGIN_REQUIRED` from every anonymous client, and signing in is the whole fix
     /// (issue #292).
-    #[error("YouTube asked to confirm you're not a bot. Sign in to YouTube Music, or pause your VPN and try again.")]
+    #[error("YouTube wants you to sign in before it plays this. Sign in to YouTube Music, or pause your VPN if you use one.")]
     SignInRequired(String),
     /// A local file that was in the library but is no longer on disk (context: local.rs).
     #[error("this file is no longer on your disk: {0}")]
@@ -111,7 +111,7 @@ pub enum ResolveError {
 /// What the user is told when YouTube is refusing requests, and when playback stops after
 /// [`crate::state::MAX_FAILURE_STREAK`] tracks in a row would not resolve.
 pub const REFUSED_MESSAGE: &str =
-    "YouTube blocked this connection. Try pausing your VPN, switching networks, or signing in to YouTube Music.";
+    "YouTube isn't playing songs for you right now. If you use a VPN, pause it, then try again in a moment.";
 
 impl ResolveError {
     /// Would every other track in the queue fail this way too? A caller deciding whether to skip

@@ -1735,7 +1735,7 @@ export function initApp(mini = false): () => void {
 			// (a Windows test read the screen 10 s after pressing play and saw nothing).
 			const offerSignIn =
 				!auth.account?.signedIn &&
-				/not a bot|blocked this connection|sign in to youtube/i.test(msg);
+				/sign in to youtube music/i.test(msg);
 			kitToast.fail(msg, "Couldn't play this song", {
 				duration: 12000,
 				...(offerSignIn ? { action: { label: 'Sign in', onClick: () => startSignIn() } } : {})
