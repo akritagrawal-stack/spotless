@@ -1481,3 +1481,6 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod refused_rules;
